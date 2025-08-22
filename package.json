@@ -79,5 +79,9 @@
   "dependencies": {
     "axios": "^1.11.0",
     "ws": "^8.18.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/enriquegiraldo/manus-vscode-extension"
   }
 }
