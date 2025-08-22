@@ -1,0 +1,16 @@
+# Directorios de Node y dependencias
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Directorios de compilación
+out/
+dist/
+
+# Archivos de la extensión y de prueba
+*.vsix
+.vscode-test/
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db

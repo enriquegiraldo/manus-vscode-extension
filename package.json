@@ -1,0 +1,83 @@
+{
+  "name": "manus-vscode-extension",
+  "displayName": "Manus AI Assistant",
+  "description": "Agente de desarrollo de software con análisis profundo de código",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.103.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "manus.openChat",
+        "title": "Abrir Chat de Manus",
+        "category": "Manus"
+      },
+      {
+        "command": "manus.analyzeProject",
+        "title": "Analizar Proyecto Completo",
+        "category": "Manus"
+      },
+      {
+        "command": "manus.explainCode",
+        "title": "Explicar Código Seleccionado",
+        "category": "Manus"
+      }
+    ],
+    "views": {
+      "explorer": [
+        {
+          "id": "manusChat",
+          "name": "Manus AI Assistant",
+          "when": "workspaceFolderCount > 0"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "manus",
+          "title": "Manus",
+          "icon": "$(robot)"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Manus",
+      "properties": {
+        "manus.apiUrl": {
+          "type": "string",
+          "default": "http://localhost:3000",
+          "description": "URL del servicio de backend de Manus"
+        },
+        "manus.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Clave API para autenticación con Manus"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^24.3.0",
+    "@types/vscode": "^1.103.0",
+    "typescript": "^5.9.2",
+    "vsce": "^2.15.0"
+  },
+  "dependencies": {
+    "axios": "^1.11.0",
+    "ws": "^8.18.3"
+  }
+}
